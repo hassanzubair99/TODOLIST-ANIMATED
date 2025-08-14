@@ -3,4 +3,5 @@ export type Task = {
   text: string;
   completed: boolean;
   icon: string;
+  dueDate?: number;
 };

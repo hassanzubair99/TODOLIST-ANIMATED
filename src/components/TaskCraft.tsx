@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useMemo } from 'react';
+import React, { useRef, useMemo, useCallback, useEffect } from 'react';
 import { useTasks } from '@/hooks/use-tasks';
 import { AddTaskForm } from '@/components/AddTaskForm';
 import { TaskList } from '@/components/TaskList';
@@ -13,6 +13,28 @@ import { motion } from 'framer-motion';
 export default function TaskCraft() {
   const { tasks, addTask, toggleTask, deleteTask, reorderTasks, isInitialized } = useTasks();
   const perspectiveWrapperRef = useRef<HTMLDivElement>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+
+  useEffect(() => {
+    audioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
+  }, []);
+
+  const playAlarm = useCallback(() => {
+    if (!audioContextRef.current) return;
+    const oscillator = audioContextRef.current.createOscillator();
+    const gainNode = audioContextRef.current.createGain();
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContextRef.current.destination);
+    
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(440, audioContextRef.current.currentTime);
+    gainNode.gain.setValueAtTime(0.5, audioContextRef.current.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, audioContextRef.current.currentTime + 1);
+    
+    oscillator.start(audioContextRef.current.currentTime);
+    oscillator.stop(audioContextRef.current.currentTime + 1);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const { current } = perspectiveWrapperRef;
@@ -71,7 +93,7 @@ export default function TaskCraft() {
                 ease: "easeInOut",
               }}
           >
-             <Card className="bg-white/10 backdrop-blur-md border-white/20 shadow-2xl shadow-black/50 overflow-hidden relative">
+             <Card className="bg-white/20 backdrop-blur-md border-white/20 shadow-2xl shadow-black/50 overflow-hidden relative">
                <div
                   className="pointer-events-none absolute inset-0 opacity-20 transition-opacity duration-300"
                   style={{
@@ -79,20 +101,20 @@ export default function TaskCraft() {
                   }}
                 />
               <CardHeader>
-                <CardTitle className="text-3xl font-headline tracking-wider text-primary">TaskCraft 3D</CardTitle>
-                <p className="text-muted-foreground">The next dimension of productivity.</p>
+                <CardTitle className="text-3xl font-headline tracking-wider text-black">TaskCraft 3D</CardTitle>
+                <p className="text-black/70">The next dimension of productivity.</p>
               </CardHeader>
               <CardContent className="space-y-6">
                 <AddTaskForm addTask={addTask} />
                 <div className="space-y-2">
-                  <div className="flex justify-between items-center text-sm text-muted-foreground">
+                  <div className="flex justify-between items-center text-sm text-black/70">
                     <span>Progress</span>
                     <span>{Math.round(completionPercentage)}%</span>
                   </div>
                   <Progress value={completionPercentage} className="h-3" />
                 </div>
                 {isInitialized ? (
-                  <TaskList tasks={tasks} toggleTask={toggleTask} deleteTask={deleteTask} reorderTasks={reorderTasks} />
+                  <TaskList tasks={tasks} toggleTask={toggleTask} deleteTask={deleteTask} reorderTasks={reorderTasks} playAlarm={playAlarm} />
                 ) : (
                   <div className="text-center p-8">Loading tasks...</div>
                 )}

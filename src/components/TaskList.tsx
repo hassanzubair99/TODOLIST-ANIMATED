@@ -11,9 +11,10 @@ interface TaskListProps {
   toggleTask: (id: string) => void;
   deleteTask: (id: string) => void;
   reorderTasks: (draggedId: string, targetId: string) => void;
+  playAlarm: () => void;
 }
 
-export function TaskList({ tasks, toggleTask, deleteTask, reorderTasks }: TaskListProps) {
+export function TaskList({ tasks, toggleTask, deleteTask, reorderTasks, playAlarm }: TaskListProps) {
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
 
   const handleDragStart = (e: React.DragEvent<HTMLDivElement>, taskId: string) => {
@@ -58,6 +59,7 @@ export function TaskList({ tasks, toggleTask, deleteTask, reorderTasks }: TaskLi
                   task={task}
                   toggleTask={toggleTask}
                   deleteTask={deleteTask}
+                  playAlarm={playAlarm}
                   onDragStart={(e) => handleDragStart(e, task.id)}
                   onDragEnd={handleDragEnd}
                   onDragOver={handleDragOver}

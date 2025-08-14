@@ -31,12 +31,13 @@ export function useTasks() {
     }
   }, [tasks, isInitialized]);
 
-  const addTask = useCallback((text: string, icon: string) => {
+  const addTask = useCallback((text: string, icon: string, minutes?: number) => {
     const newTask: Task = {
       id: `${Date.now()}-${Math.random()}`,
       text,
       completed: false,
       icon,
+      dueDate: minutes ? Date.now() + minutes * 60 * 1000 : undefined,
     };
     setTasks(prev => [...prev, newTask]);
   }, []);

@@ -7,7 +7,8 @@ import { TaskList } from '@/components/TaskList';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { BlockTower } from '@/components/BlockTower';
-import { AnimatePresence, motion } from 'framer-motion';
+import Iridescence from '@/components/Iridescence';
+import { motion } from 'framer-motion';
 
 export default function TaskCraft() {
   const { tasks, addTask, toggleTask, deleteTask, reorderTasks, isInitialized } = useTasks();
@@ -42,8 +43,11 @@ export default function TaskCraft() {
   }, [tasks]);
 
   return (
-    <main className="min-h-screen w-full bg-background text-foreground font-body overflow-hidden">
-      <div className="container mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+    <main className="min-h-screen w-full bg-background text-foreground font-body overflow-hidden relative">
+      <div className="absolute inset-0 z-0">
+        <Iridescence mouseReact={false} />
+      </div>
+      <div className="container mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center relative z-10">
         <div className="h-[400px] md:h-[600px] w-full relative">
           <BlockTower tasks={tasks} toggleTask={toggleTask} />
         </div>
@@ -54,10 +58,18 @@ export default function TaskCraft() {
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
-          <div
+          <motion.div
             ref={perspectiveWrapperRef}
             className="transition-transform duration-100 ease-out"
             style={{ transform: 'rotateX(var(--rotate-x, 0)) rotateY(var(--rotate-y, 0))' }}
+             animate={{
+                y: [0, -10, 0],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
           >
              <Card className="bg-card/60 backdrop-blur-sm border-border/50 shadow-2xl shadow-black/50 overflow-hidden relative">
                <div
@@ -86,7 +98,7 @@ export default function TaskCraft() {
                 )}
               </CardContent>
             </Card>
-          </div>
+          </motion.div>
         </div>
       </div>
     </main>

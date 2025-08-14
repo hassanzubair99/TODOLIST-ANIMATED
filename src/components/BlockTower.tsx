@@ -150,5 +150,5 @@ export function BlockTower({ tasks, toggleTask }: BlockTowerProps) {
 
   }, [tasks]);
 
-  return <div ref={mountRef} className="h-full w-full cursor-pointer" />;
+  return <div ref={mountRef} className="h-full w-full cursor-crosshair" />;
 }

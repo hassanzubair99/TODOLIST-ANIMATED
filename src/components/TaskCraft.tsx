@@ -1,0 +1,94 @@
+"use client";
+
+import React, { useRef, useMemo } from 'react';
+import { useTasks } from '@/hooks/use-tasks';
+import { AddTaskForm } from '@/components/AddTaskForm';
+import { TaskList } from '@/components/TaskList';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { BlockTower } from '@/components/BlockTower';
+import { AnimatePresence, motion } from 'framer-motion';
+
+export default function TaskCraft() {
+  const { tasks, addTask, toggleTask, deleteTask, reorderTasks, isInitialized } = useTasks();
+  const perspectiveWrapperRef = useRef<HTMLDivElement>(null);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const { current } = perspectiveWrapperRef;
+    if (!current) return;
+
+    const { clientX, clientY, currentTarget } = e;
+    const { width, height, left, top } = currentTarget.getBoundingClientRect();
+    const x = (clientX - left) / width - 0.5;
+    const y = (clientY - top) / height - 0.5;
+
+    current.style.setProperty('--rotate-x', `${-y * 15}deg`);
+    current.style.setProperty('--rotate-y', `${x * 15}deg`);
+    current.style.setProperty('--glow-x', `${x * 100}%`);
+    current.style.setProperty('--glow-y', `${y * 100}%`);
+  };
+
+  const handleMouseLeave = () => {
+    const { current } = perspectiveWrapperRef;
+    if (!current) return;
+    current.style.setProperty('--rotate-x', '0deg');
+    current.style.setProperty('--rotate-y', '0deg');
+  };
+
+  const completionPercentage = useMemo(() => {
+    if (tasks.length === 0) return 0;
+    const completedTasks = tasks.filter(task => task.completed).length;
+    return (completedTasks / tasks.length) * 100;
+  }, [tasks]);
+
+  return (
+    <main className="min-h-screen w-full bg-background text-foreground font-body overflow-hidden">
+      <div className="container mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div className="h-[400px] md:h-[600px] w-full relative">
+          <BlockTower tasks={tasks} toggleTask={toggleTask} />
+        </div>
+        
+        <div 
+          className="relative"
+          style={{ perspective: '2000px' }}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+        >
+          <div
+            ref={perspectiveWrapperRef}
+            className="transition-transform duration-100 ease-out"
+            style={{ transform: 'rotateX(var(--rotate-x, 0)) rotateY(var(--rotate-y, 0))' }}
+          >
+             <Card className="bg-card/60 backdrop-blur-sm border-border/50 shadow-2xl shadow-black/50 overflow-hidden relative">
+               <div
+                  className="pointer-events-none absolute inset-0 opacity-20 transition-opacity duration-300"
+                  style={{
+                    background: 'radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), hsl(var(--primary) / 0.25), transparent 40%)',
+                  }}
+                />
+              <CardHeader>
+                <CardTitle className="text-3xl font-headline tracking-wider text-primary">TaskCraft 3D</CardTitle>
+                <p className="text-muted-foreground">The next dimension of productivity.</p>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <AddTaskForm addTask={addTask} />
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center text-sm text-muted-foreground">
+                    <span>Progress</span>
+                    <span>{Math.round(completionPercentage)}%</span>
+                  </div>
+                  <Progress value={completionPercentage} className="h-3" />
+                </div>
+                {isInitialized ? (
+                  <TaskList tasks={tasks} toggleTask={toggleTask} deleteTask={deleteTask} reorderTasks={reorderTasks} />
+                ) : (
+                  <div className="text-center p-8">Loading tasks...</div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}

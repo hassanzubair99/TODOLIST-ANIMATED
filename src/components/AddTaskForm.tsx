@@ -27,8 +27,8 @@ export function AddTaskForm({ addTask }: AddTaskFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-wrap items-center gap-2">
-      <div className="flex-grow flex gap-2">
+    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row flex-wrap items-center gap-2">
+      <div className="flex-grow flex w-full sm:w-auto gap-2">
         <Input
           type="text"
           value={text}
@@ -48,9 +48,9 @@ export function AddTaskForm({ addTask }: AddTaskFormProps) {
           />
         </div>
       </div>
-      <div className="flex gap-2">
+      <div className="flex gap-2 w-full sm:w-auto">
          <Select value={icon} onValueChange={setIcon}>
-            <SelectTrigger className="w-[120px] bg-white/20">
+            <SelectTrigger className="w-full sm:w-[120px] bg-white/20">
               <SelectValue placeholder="Icon" />
             </SelectTrigger>
             <SelectContent>

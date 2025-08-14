@@ -69,7 +69,7 @@ export default function TaskCraft() {
       <div className="absolute inset-0 z-0">
         <Iridescence mouseReact={false} />
       </div>
-      <div className="container mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center relative z-10">
+      <div className="container mx-auto p-4 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative z-10">
         <div className="h-[400px] md:h-[600px] w-full relative">
           <BlockTower tasks={tasks} toggleTask={toggleTask} />
         </div>
@@ -93,7 +93,7 @@ export default function TaskCraft() {
                 ease: "easeInOut",
               }}
           >
-             <Card className="bg-white/20 backdrop-blur-md border-white/20 shadow-2xl shadow-black/50 overflow-hidden relative">
+             <Card className="bg-white/10 backdrop-blur-md border-white/20 shadow-2xl shadow-black/50 overflow-hidden relative">
                <div
                   className="pointer-events-none absolute inset-0 opacity-20 transition-opacity duration-300"
                   style={{

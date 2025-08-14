@@ -31,11 +31,11 @@ export function AddTaskForm({ addTask }: AddTaskFormProps) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Add a new task..."
-          className="bg-input/50"
+          className="bg-white/20 placeholder:text-black/50"
         />
       </div>
       <Select value={icon} onValueChange={setIcon}>
-        <SelectTrigger className="w-[120px] bg-input/50">
+        <SelectTrigger className="w-[120px] bg-white/20">
           <SelectValue placeholder="Icon" />
         </SelectTrigger>
         <SelectContent>

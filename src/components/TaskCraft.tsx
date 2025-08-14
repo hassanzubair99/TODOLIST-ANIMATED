@@ -71,7 +71,7 @@ export default function TaskCraft() {
                 ease: "easeInOut",
               }}
           >
-             <Card className="bg-card/60 backdrop-blur-sm border-border/50 shadow-2xl shadow-black/50 overflow-hidden relative">
+             <Card className="bg-white/10 backdrop-blur-md border-white/20 shadow-2xl shadow-black/50 overflow-hidden relative">
                <div
                   className="pointer-events-none absolute inset-0 opacity-20 transition-opacity duration-300"
                   style={{

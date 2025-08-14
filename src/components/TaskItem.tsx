@@ -26,7 +26,7 @@ export function TaskItem({ task, toggleTask, deleteTask, ...dragProps }: TaskIte
       draggable
       {...dragProps}
       className={cn(
-        "group flex items-center gap-4 p-3 rounded-lg bg-card-foreground/5 hover:bg-card-foreground/10 transition-all duration-300 cursor-grab active:cursor-grabbing",
+        "group flex items-center gap-4 p-3 rounded-lg bg-black/5 hover:bg-black/10 transition-all duration-300 cursor-grab active:cursor-grabbing",
         task.completed && "bg-green-500/10"
       )}
     >
